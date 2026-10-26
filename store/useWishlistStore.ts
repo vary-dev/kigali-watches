@@ -1,0 +1,14 @@
+import { create } from "zustand";
+
+interface WishlistState {
+  ids: string[];
+  toggle: (id: string) => void;
+}
+
+export const useWishlistStore = create<WishlistState>()((set) => ({
+  ids: [],
+  toggle: (id) =>
+    set((state) => ({
+      ids: state.ids.includes(id) ? state.ids.filter((x) => x !== id) : [...state.ids, id],
+    })),
+}));
